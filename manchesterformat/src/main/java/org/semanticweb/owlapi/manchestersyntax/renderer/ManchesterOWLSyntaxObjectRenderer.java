@@ -594,7 +594,7 @@ public class ManchesterOWLSyntaxObjectRenderer extends AbstractRenderer
     // Property expression stuff
     @Override
     public void visit(OWLObjectInverseOf property) {
-        write(INVERSE).rounded(property.getInverse());
+       write(INVERSE).write(" ").accept(property.getInverse()).write(" ");
     }
 
     @Override

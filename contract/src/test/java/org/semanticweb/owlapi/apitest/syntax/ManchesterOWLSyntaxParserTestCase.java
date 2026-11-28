@@ -51,6 +51,14 @@ import org.semanticweb.owlapi.vocab.OWLFacet;
 class ManchesterOWLSyntaxParserTestCase extends TestBase {
 
     @Test
+    void shouldRoundtripInverse() {
+        OWLOntology o = loadFrom(TestFiles.MANCHESTER,
+            new ManchesterSyntaxDocumentFormat());
+        OWLOntology o2 = roundTrip(o);
+        equal(o, o2);
+    }
+
+    @Test
     void shouldRoundtripAnnotationAssertionsWithAnnotations() {
         OWLOntology o =
             loadFrom(TestFiles.annotatedAnnotationMansyntax, new ManchesterSyntaxDocumentFormat());
